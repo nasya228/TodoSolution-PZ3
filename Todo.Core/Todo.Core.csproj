@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-    <PackageId>Todo.Core</PackageId>
+    <PackageId>Todo.Core.PZ3</PackageId>
     <Version>0.1.0</Version>
     <Authors>Anastasiya Chernenko</Authors>
     <Company>io.natk</Company>

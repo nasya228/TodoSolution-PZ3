@@ -1,47 +1,31 @@
 # Todo.Core
 
-Простая .NET 8 библиотека для работы со списком задач: добавление, удаление,
-отметка выполнения, поиск, сохранение и загрузка в JSON.
+Моя библиотека для списка задач (ПЗ 3). Можно добавлять и удалять задачи, отмечать выполненные, искать, сохранять список в JSON и загружать обратно.
 
-## Установка из GitHub Packages
+## Как подключить
 
-1. Создайте Personal access token (classic) с правом `read:packages`.
-   Токен нужен и для публичных пакетов. Не добавляйте его в репозиторий.
-2. Добавьте источник (замените `OWNER` на логин владельца, `TOKEN` на токен):
+Нужен токен GitHub (classic) с галочкой `read:packages`.
 
 ```bash
-dotnet nuget add source "https://nuget.pkg.github.com/OWNER/index.json" --name github --username OWNER --password TOKEN --store-password-in-clear-text
+dotnet nuget add source "https://nuget.pkg.github.com/nasya228/index.json" --name github --username ТВОЙ_ЛОГИН --password ТВОЙ_ТОКЕН --store-password-in-clear-text
+dotnet add package Todo.Core.PZ3 --version 0.1.0
 ```
 
-3. Установите пакет в свой проект:
-
-```bash
-dotnet add package Todo.Core --version 0.1.0 --source github
-```
-
-В Visual Studio: Сервис → Параметры → Диспетчер пакетов NuGet → Источники пакетов,
-добавьте тот же URL и выберите этот источник при установке.
-
-## Использование
+## Пример
 
 ```csharp
 using Todo.Core;
 
 var list = new TodoList();
-var item = list.Add("Купить молоко");
-list.MarkDone(item.Id);
-
+var task = list.Add("Купить молоко");
+list.MarkDone(task.Id);
 list.Save("tasks.json");
-
-var restored = new TodoList();
-restored.Load("tasks.json");
-
-restored.Remove(item.Id);
+list.Load("tasks.json");
+list.Remove(task.Id);
 ```
 
-## Сборка и тесты
+## Тесты
 
 ```bash
 dotnet test
-dotnet pack Todo.Core/Todo.Core.csproj -c Release -o ./artifacts
 ```
